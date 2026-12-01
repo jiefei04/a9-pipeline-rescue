@@ -50,3 +50,9 @@ def test_only_owner_and_steward_read_audit():
     c2 = client()
     login(c2, "sam")
     assert c2.get("/audit").status_code == 200
+
+
+def test_health_is_ok():
+    r = client().get("/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "ok"
